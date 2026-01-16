@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form I-360 — Petition for Amerasian, Widow(er), or Special Immigrant</title>
+
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    body {
+      font-family: "Times New Roman", Times, serif;
+      margin: 40px auto;
+      max-width: 980px;
+      line-height: 1.45;
+      color: #000;
+      background: #f8f9fa;
+    }
+    h1 { text-align: center; font-size: 1.9em; margin: 0.8em 0; color: #1a3c6d; }
+    h2 { font-size: 1.45em; border-bottom: 2px solid #000; padding-bottom: 4px; margin: 2.2em 0 0.9em; }
+    h3 { font-size: 1.2em; margin: 1.5em 0 0.6em; color: #004080; }
+    .field-group { margin: 1.3em 0; }
+    label { font-weight: bold; margin-bottom: 0.35em; display: block; }
+    input[type="text"], input[type="date"], input[type="number"], select, textarea {
+      width: 100%; padding: 8px 10px; border: 1px solid #444; border-radius: 3px; box-sizing: border-box; font-size: 1em;
+    }
+    .inline-label { display: inline; font-weight: normal; margin-right: 0.9em; }
+    .checkbox-group, .radio-group { margin: 0.7em 0; }
+    .multiple-names { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .signature-box {
+      border: 1px solid #444; min-height: 85px; margin-top: 0.7em; padding: 10px; background: #f9f9f9; border-radius: 3px;
+    }
+    button {
+      width: 100%; padding: 14px; background: #004080; color: white; border: none; border-radius: 5px; font-size: 1.1em;
+      cursor: pointer; margin: 2.5em 0;
+    }
+    button:hover { background: #002b5c; }
+    .note { font-style: italic; color: #444; font-size: 0.92em; margin: 0.7em 0; }
+    #statusMessage {
+      padding: 16px; margin: 20px 0; border-radius: 6px; font-weight: bold; text-align: center; display: none;
+    }
+    .success { background: #d4edda; color: #155724; }
+    .error   { background: #f8d7da; color: #721c24; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Petition for Amerasian, Widow(er), or Special Immigrant</h1>
+  <p style="text-align:center; font-weight:bold; margin:10px 0;">
+    Department of Homeland Security • U.S. Citizenship and Immigration Services<br>
+    USCIS Form I-360 • OMB No. 1615-0020 • Expires 03/31/2027
+  </p>
+
+  <div id="statusMessage"></div>
+
+  <form id="i360Form">
+
+    <!-- Part 1 -->
+    <h2>Part 1. Information About Person or Organization Filing This Petition</h2>
+    <p class="note">NOTE: You must complete Part 1 as the petitioner if filing for another person. VAWA self-petitioners and special immigrant juveniles may skip to Item 7.</p>
+
+    <div class="field-group">
+      <label>1. Your Full Name</label>
+      <div class="multiple-names">
+        <input type="text" name="p1_family_name" placeholder="Family Name (Last Name)" required>
+        <input type="text" name="p1_given_name" placeholder="Given Name (First Name)" required>
+        <input type="text" name="p1_middle_name" placeholder="Middle Name">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>2. USCIS Online Account Number (if any)</label>
+      <input type="text" name="p1_online_account">
+    </div>
+
+    <div class="field-group">
+      <label>3. U.S. Social Security Number (if any)</label>
+      <input type="text" name="p1_ssn" placeholder="XXX-XX-XXXX">
+    </div>
+
+    <div class="field-group">
+      <label>4. Alien Registration Number / A-Number (if any)</label>
+      <input type="text" name="p1_a_number" placeholder="A-">
+    </div>
+
+    <div class="field-group">
+      <label>5. Individual IRS Tax Number (if any)</label>
+      <input type="text" name="p1_irs_tax">
+    </div>
+
+    <div class="field-group">
+      <label>6. Mailing Address</label>
+      <label class="inline-label">In Care Of Name (if any)</label><input type="text" name="p1_care_of"><br>
+      <label class="inline-label">Street Number and Name</label><input type="text" name="p1_street" required><br>
+      <label class="inline-label">Apt. Ste. Flr. Number</label><input type="text" name="p1_apt"><br>
+      <label class="inline-label">City or Town</label><input type="text" name="p1_city" required><br>
+      <label class="inline-label">State</label>
+      <select name="p1_state" required>
+        <option value="">Select state...</option>
+        <option value="AL">Alabama</option>
+        <option value="AK">Alaska</option>
+        <option value="AZ">Arizona</option>
+        <option value="AR">Arkansas</option>
+        <option value="CA">California</option>
+        <option value="CO">Colorado</option>
+        <option value="CT">Connecticut</option>
+        <option value="DE">Delaware</option>
+        <option value="DC">District of Columbia</option>
+        <option value="FL">Florida</option>
+        <option value="GA">Georgia</option>
+        <option value="HI">Hawaii</option>
+        <option value="ID">Idaho</option>
+        <option value="IL">Illinois</option>
+        <option value="IN">Indiana</option>
+        <option value="IA">Iowa</option>
+        <option value="KS">Kansas</option>
+        <option value="KY">Kentucky</option>
+        <option value="LA">Louisiana</option>
+        <option value="ME">Maine</option>
+        <option value="MD">Maryland</option>
+        <option value="MA">Massachusetts</option>
+        <option value="MI">Michigan</option>
+        <option value="MN">Minnesota</option>
+        <option value="MS">Mississippi</option>
+        <option value="MO">Missouri</option>
+        <option value="MT">Montana</option>
+        <option value="NE">Nebraska</option>
+        <option value="NV">Nevada</option>
+        <option value="NH">New Hampshire</option>
+        <option value="NJ">New Jersey</option>
+        <option value="NM">New Mexico</option>
+        <option value="NY">New York</option>
+        <option value="NC">North Carolina</option>
+        <option value="ND">North Dakota</option>
+        <option value="OH">Ohio</option>
+        <option value="OK">Oklahoma</option>
+        <option value="OR">Oregon</option>
+        <option value="PA">Pennsylvania</option>
+        <option value="RI">Rhode Island</option>
+        <option value="SC">South Carolina</option>
+        <option value="SD">South Dakota</option>
+        <option value="TN">Tennessee</option>
+        <option value="TX">Texas</option>
+        <option value="UT">Utah</option>
+        <option value="VT">Vermont</option>
+        <option value="VA">Virginia</option>
+        <option value="WA">Washington</option>
+        <option value="WV">West Virginia</option>
+        <option value="WI">Wisconsin</option>
+        <option value="WY">Wyoming</option>
+      </select><br>
+      <label class="inline-label">ZIP Code</label><input type="text" name="p1_zip" required><br>
+      <label class="inline-label">Province</label><input type="text" name="p1_province"><br>
+      <label class="inline-label">Postal Code</label><input type="text" name="p1_postal"><br>
+      <label class="inline-label">Country</label><input type="text" name="p1_country" required value="United States of America">
+    </div>
+
+    <div class="field-group">
+      <label>7. Alternate and/or Safe Mailing Address</label>
+      <p class="note">Only complete if you want USCIS notices sent to a different/safe address (especially important for VAWA and juvenile cases).</p>
+      <label class="inline-label">In Care Of Name (if any)</label><input type="text" name="p1_alt_care_of"><br>
+      <label class="inline-label">Street Number and Name</label><input type="text" name="p1_alt_street"><br>
+      <label class="inline-label">Apt. Ste. Flr. Number</label><input type="text" name="p1_alt_apt"><br>
+      <label class="inline-label">City or Town</label><input type="text" name="p1_alt_city"><br>
+      <label class="inline-label">State</label>
+      <select name="p1_alt_state">
+        <option value="">Select state...</option>
+        <!-- Full list as above -->
+        <option value="WY">Wyoming</option>
+      </select><br>
+      <label class="inline-label">ZIP Code</label><input type="text" name="p1_alt_zip"><br>
+      <label class="inline-label">Province</label><input type="text" name="p1_alt_province"><br>
+      <label class="inline-label">Postal Code</label><input type="text" name="p1_alt_postal"><br>
+      <label class="inline-label">Country</label><input type="text" name="p1_alt_country">
+    </div>
+
+    <!-- Part 2 -->
+    <h2>Part 2. Classification Requested</h2>
+    <p class="note">Select only one box.</p>
+    <div class="radio-group">
+      <label><input type="radio" name="p2_classification" value="A"> A. Amerasian</label><br>
+      <label><input type="radio" name="p2_classification" value="B"> B. Widow(er) of a U.S. citizen</label><br>
+      <label><input type="radio" name="p2_classification" value="C"> C. Special Immigrant Juvenile</label><br>
+      <label><input type="radio" name="p2_classification" value="D"> D. Special Immigrant Religious Worker</label>
+      <div style="margin-left:2.5em;">
+        (1) Will the beneficiary be working as a minister? 
+        <label><input type="radio" name="p2_minister" value="Yes"> Yes</label>
+        <label><input type="radio" name="p2_minister" value="No"> No</label>
+      </div>
+      <label><input type="radio" name="p2_classification" value="E"> E. Special Immigrant based on employment with the Panama Canal Company, Canal Zone Government, or U.S. Government in the Canal Zone</label><br>
+      <label><input type="radio" name="p2_classification" value="F"> F. Special Immigrant Physician</label><br>
+      <label><input type="radio" name="p2_classification" value="G"> G. Special Immigrant G-4 International Organization Employee or Family Member or NATO-6 Employee or Family Member</label><br>
+      <label><input type="radio" name="p2_classification" value="H"> H. Special Immigrant Armed Forces Member</label><br>
+      <label><input type="radio" name="p2_classification" value="I"> I. Self-Petitioning Spouse of Abusive U.S. citizen or Lawful Permanent Resident</label><br>
+      <label><input type="radio" name="p2_classification" value="J"> J. Self-Petitioning Child of Abusive U.S. citizen or Lawful Permanent Resident</label><br>
+      <label><input type="radio" name="p2_classification" value="K"> K. VAWA Self-Petitioning Parent of a U.S. citizen son or daughter</label><br>
+      <label><input type="radio" name="p2_classification" value="L"> L. Special Immigrant Afghanistan or Iraq National who worked with the U.S. Armed Forces as a translator</label><br>
+      <label><input type="radio" name="p2_classification" value="M"> M. Special Immigrant Iraq National who was employed by or on behalf of the U.S. Government</label><br>
+      <label><input type="radio" name="p2_classification" value="N"> N. Special Immigrant Afghanistan National who was employed by or on behalf of the U.S. Government or the International Security Assistance Force (ISAF) in Afghanistan</label><br>
+      <label><input type="radio" name="p2_classification" value="O"> O. Broadcasters</label><br>
+      <label><input type="radio" name="p2_classification" value="P"> P. Other</label>
+      <input type="text" name="p2_other_classification" placeholder="Provide the name of the classification">
+    </div>
+
+    <!-- Part 3 -->
+    <h2>Part 3. Information About the Person for Whom This Petition Is Being Filed</h2>
+    <p class="note">NOTE: "Beneficiary" or "self-petitioner" means the person for whom this petition is filed. If alternate/safe address was provided in Part 1 Item 7, complete this part.</p>
+
+    <div class="field-group">
+      <label>1. Your Full Name</label>
+      <div class="multiple-names">
+        <input type="text" name="p3_family_name" placeholder="Family Name (Last Name)" required>
+        <input type="text" name="p3_given_name" placeholder="Given Name (First Name)" required>
+        <input type="text" name="p3_middle_name" placeholder="Middle Name">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>2. Mailing Address</label>
+      <label class="inline-label">In Care Of Name (if any)</label><input type="text" name="p3_care_of"><br>
+      <label class="inline-label">Street Number and Name</label><input type="text" name="p3_street" required><br>
+      <label class="inline-label">Apt. Ste. Flr. Number</label><input type="text" name="p3_apt"><br>
+      <label class="inline-label">City or Town</label><input type="text" name="p3_city" required><br>
+      <label class="inline-label">State</label>
+      <select name="p3_state" required>
+        <option value="">Select state...</option>
+        <option value="AL">Alabama</option>
+        <!-- Full state list here -->
+        <option value="WY">Wyoming</option>
+      </select><br>
+      <label class="inline-label">ZIP Code</label><input type="text" name="p3_zip" required><br>
+      <label class="inline-label">Province</label><input type="text" name="p3_province"><br>
+      <label class="inline-label">Postal Code</label><input type="text" name="p3_postal"><br>
+      <label class="inline-label">Country</label><input type="text" name="p3_country" required value="United States of America">
+    </div>
+
+    <div class="field-group">
+      <label>3. Date of Birth (mm/dd/yyyy)</label>
+      <input type="date" name="p3_dob" required>
+    </div>
+
+    <div class="field-group">
+      <label>4. Country of Birth</label>
+      <input type="text" name="p3_country_birth" required>
+    </div>
+
+    <div class="field-group">
+      <label>5. U.S. Social Security Number (if any)</label>
+      <input type="text" name="p3_ssn">
+    </div>
+
+    <div class="field-group">
+      <label>6. A-Number (if any)</label>
+      <input type="text" name="p3_a_number" placeholder="A-">
+    </div>
+
+    <div class="field-group">
+      <label>7. Marital Status</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p3_marital_status" value="Single"> Single</label><br>
+        <label><input type="radio" name="p3_marital_status" value="Married"> Married</label><br>
+        <label><input type="radio" name="p3_marital_status" value="Divorced"> Divorced</label><br>
+        <label><input type="radio" name="p3_marital_status" value="Widowed"> Widowed</label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>8. Date of Last Arrival (mm/dd/yyyy)</label>
+      <input type="date" name="p3_last_arrival">
+    </div>
+
+    <div class="field-group">
+      <label>9. Form I-94 Number or I-95 Crewman's Landing Permit</label>
+      <input type="text" name="p3_i94">
+    </div>
+
+    <div class="field-group">
+      <label>10. Passport Number</label>
+      <input type="text" name="p3_passport">
+    </div>
+
+    <div class="field-group">
+      <label>11. Travel Document Number</label>
+      <input type="text" name="p3_travel_doc">
+    </div>
+
+    <div class="field-group">
+      <label>12. Country of Issuance for Passport or Travel Document</label>
+      <input type="text" name="p3_issuance_country">
+    </div>
+
+    <div class="field-group">
+      <label>13. Expiration Date for Passport or Travel Document (mm/dd/yyyy)</label>
+      <input type="date" name="p3_expiration">
+    </div>
+
+    <div class="field-group">
+      <label>14. Current Nonimmigrant Status</label>
+      <input type="text" name="p3_current_status">
+    </div>
+
+    <div class="field-group">
+      <label>15. Date current status expired, or will expire, as shown on Form I-94 or I-95 (mm/dd/yyyy)</label>
+      <input type="date" name="p3_status_expire">
+    </div>
+
+    <!-- Part 4 -->
+    <h2>Part 4. Processing Information</h2>
+
+    <div class="field-group">
+      <label>1. U.S. Consulate preference (if beneficiary is outside U.S. or does not wish to adjust status in U.S.)</label>
+      <label class="inline-label">A. City or Town</label><input type="text" name="p4_consulate_city"><br>
+      <label class="inline-label">B. Country</label><input type="text" name="p4_consulate_country">
+    </div>
+
+    <div class="field-group">
+      <label>2. Foreign Address (or last foreign residence if no current foreign address)</label>
+      <h3>A. Full Name</h3>
+      <div class="multiple-names">
+        <input type="text" name="p4_foreign_family" placeholder="Family Name (Last Name)">
+        <input type="text" name="p4_foreign_given" placeholder="Given Name (First Name)">
+        <input type="text" name="p4_foreign_middle" placeholder="Middle Name">
+      </div>
+      <h3>B. Mailing Address</h3>
+      <label class="inline-label">Street Number and Name</label><input type="text" name="p4_foreign_street"><br>
+      <label class="inline-label">Apt. Ste. Flr. Number</label><input type="text" name="p4_foreign_apt"><br>
+      <label class="inline-label">City or Town</label><input type="text" name="p4_foreign_city"><br>
+      <label class="inline-label">Province</label><input type="text" name="p4_foreign_province"><br>
+      <label class="inline-label">Postal Code</label><input type="text" name="p4_foreign_postal"><br>
+      <label class="inline-label">Country</label><input type="text" name="p4_foreign_country">
+    </div>
+
+    <div class="field-group">
+      <label>3. Sex of the beneficiary</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p4_sex" value="Male"> Male</label><br>
+        <label><input type="radio" name="p4_sex" value="Female"> Female</label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>4. A. Are you filing any other petitions or applications with this one?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p4_other_petitions" value="Yes"> Yes</label><br>
+        <label><input type="radio" name="p4_other_petitions" value="No"> No</label>
+      </div>
+      <label>B. If yes, how many?</label>
+      <input type="number" name="p4_other_count">
+    </div>
+
+    <div class="field-group">
+      <label>5. Is the beneficiary in removal proceedings?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p4_removal" value="Yes"> Yes</label><br>
+        <label><input type="radio" name="p4_removal" value="No"> No</label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>6. Has the beneficiary ever worked in the U.S. without permission?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p4_unauthorized_work" value="Yes"> Yes</label><br>
+        <label><input type="radio" name="p4_unauthorized_work" value="No"> No</label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>7. Is an application for adjustment of status attached to this petition?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p4_adjustment_attached" value="Yes"> Yes</label><br>
+        <label><input type="radio" name="p4_adjustment_attached" value="No"> No</label>
+      </div>
+    </div>
+
+    <!-- Part 5 -->
+    <h2>Part 5. Information About the Spouse and Children of the Person for Whom This Petition Is Being Filed</h2>
+
+    <div class="field-group">
+      <label>1. If filing as a self-petitioning spouse, have any of your children filed separate self-petitions?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p5_children_self_petition" value="Yes"> Yes</label><br>
+        <label><input type="radio" name="p5_children_self_petition" value="No"> No</label>
+      </div>
+    </div>
+
+    <!-- Person 1 example – duplicate for more people with p5_person2_, etc. -->
+    <div class="field-group">
+      <h3>Person 1</h3>
+      <div class="multiple-names">
+        <input type="text" name="p5_person1_family_name" placeholder="Family Name (Last Name)">
+        <input type="text" name="p5_person1_given_name" placeholder="Given Name (First Name)">
+        <input type="text" name="p5_person1_middle_name" placeholder="Middle Name">
+      </div>
+      <label>Date of Birth (mm/dd/yyyy)</label>
+      <input type="date" name="p5_person1_dob">
+      <label>Country of Birth</label>
+      <input type="text" name="p5_person1_country_birth">
+      <label>Relationship</label>
+      <select name="p5_person1_relationship">
+        <option value="">Select...</option>
+        <option value="Spouse">Spouse</option>
+        <option value="Child">Child</option>
+      </select>
+      <label>A-Number (if any)</label>
+      <input type="text" name="p5_person1_a_number" placeholder="A-">
+    </div>
+
+    <!-- Part 6 -->
+    <h2>Part 6. Complete Only If Filing for an Amerasian</h2>
+
+    <h3>Information About the Mother of the Amerasian</h3>
+    <div class="field-group">
+      <label>1. Mother's Full Name</label>
+      <div class="multiple-names">
+        <input type="text" name="p6_mother_family_name" placeholder="Family Name (Last Name)">
+        <input type="text" name="p6_mother_given_name" placeholder="Given Name (First Name)">
+        <input type="text" name="p6_mother_middle_name" placeholder="Middle Name">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>2.A. Is the mother still alive?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p6_mother_alive" value="Yes"> Yes</label>
+        <label><input type="radio" name="p6_mother_alive" value="No"> No</label>
+        <label><input type="radio" name="p6_mother_alive" value="Unknown"> Unknown</label>
+      </div>
+    </div>
+
+    <!-- Mother's address fields would use p6_mother_address_... prefix if needed -->
+
+    <div class="field-group">
+      <label>2.C. If No, date of death (mm/dd/yyyy)</label>
+      <input type="date" name="p6_mother_death_date">
+    </div>
+
+    <h3>Information About the Father of the Amerasian</h3>
+    <div class="field-group">
+      <label>3. Father's Full Name</label>
+      <div class="multiple-names">
+        <input type="text" name="p6_father_family_name" placeholder="Family Name (Last Name)">
+        <input type="text" name="p6_father_given_name" placeholder="Given Name (First Name)">
+        <input type="text" name="p6_father_middle_name" placeholder="Middle Name">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>4. Date of Birth (mm/dd/yyyy)</label>
+      <input type="date" name="p6_father_dob">
+    </div>
+
+    <div class="field-group">
+      <label>5. Country of Birth</label>
+      <input type="text" name="p6_father_country_birth">
+    </div>
+
+    <div class="field-group">
+      <label>6.A. Is the father still alive?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p6_father_alive" value="Yes"> Yes</label>
+        <label><input type="radio" name="p6_father_alive" value="No"> No</label>
+        <label><input type="radio" name="p6_father_alive" value="Unknown"> Unknown</label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>6.C. If No, date of death (mm/dd/yyyy)</label>
+      <input type="date" name="p6_father_death_date">
+    </div>
+
+    <div class="field-group">
+      <label>6.D. Daytime Telephone Number (if any)</label>
+      <input type="tel" name="p6_father_daytime_phone">
+    </div>
+
+    <div class="field-group">
+      <label>6.E. Work Telephone Number (if any)</label>
+      <input type="tel" name="p6_father_work_phone">
+    </div>
+
+    <div class="field-group">
+      <label>7.A. The father was in the military (select all that apply)</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="p6_father_military" value="Army"> Army</label><br>
+        <label><input type="checkbox" name="p6_father_military" value="Air Force"> Air Force</label><br>
+        <label><input type="checkbox" name="p6_father_military" value="Navy"> Navy</label><br>
+        <label><input type="checkbox" name="p6_father_military" value="Marine Corps"> Marine Corps</label><br>
+        <label><input type="checkbox" name="p6_father_military" value="Coast Guard"> Coast Guard</label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>7.B. Father's service number</label>
+      <input type="text" name="p6_father_service_number">
+    </div>
+
+    <div class="field-group">
+      <label>7.C. The father was not in the military and was not a civilian employed abroad (attach explanation)</label>
+      <textarea name="p6_father_non_military_explanation" rows="4"></textarea>
+    </div>
+
+    <!-- Part 7 -->
+    <h2>Part 7. Complete Only If Filing as a Widow/Widower</h2>
+
+    <div class="field-group">
+      <label>1. Full Name of U.S. Citizen Spouse Who Died</label>
+      <div class="multiple-names">
+        <input type="text" name="p7_spouse_family_name" placeholder="Family Name (Last Name)">
+        <input type="text" name="p7_spouse_given_name" placeholder="Given Name (First Name)">
+        <input type="text" name="p7_spouse_middle_name" placeholder="Middle Name">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>2. Date of Birth (mm/dd/yyyy)</label>
+      <input type="date" name="p7_spouse_dob">
+    </div>
+
+    <div class="field-group">
+      <label>3. Country of Birth</label>
+      <input type="text" name="p7_spouse_country_birth">
+    </div>
+
+    <div class="field-group">
+      <label>4. Date of Death (mm/dd/yyyy)</label>
+      <input type="date" name="p7_spouse_death_date">
+    </div>
+
+    <div class="field-group">
+      <label>5. At time of death, your spouse was a (select only one)</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p7_spouse_type" value="A"> A. U.S. citizen born in the United States</label><br>
+        <label><input type="radio" name="p7_spouse_type" value="B"> B. U.S. citizen born abroad to U.S. citizen parents</label><br>
+        <label><input type="radio" name="p7_spouse_type" value="C"> C. U.S. citizen through naturalization</label>
+        <input type="text" name="p7_spouse_a_number_c" placeholder="A-Number (if any)"><br>
+        <label><input type="radio" name="p7_spouse_type" value="D"> D. U.S. Lawful Permanent Resident</label>
+        <input type="text" name="p7_spouse_a_number_d" placeholder="A-Number (if any)"><br>
+        <label><input type="radio" name="p7_spouse_type" value="E"> E. Other (Explain)</label>
+        <input type="text" name="p7_spouse_other_explain">
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>6. How many times have you been married?</label>
+      <input type="number" name="p7_your_marriages">
+    </div>
+
+    <div class="field-group">
+      <label>7. How many times was your spouse married?</label>
+      <input type="number" name="p7_spouse_marriages">
+    </div>
+
+    <div class="field-group">
+      <label>8.A. Date of marriage (mm/dd/yyyy)</label>
+      <input type="date" name="p7_marriage_date"><br>
+      <label>8.B. Place of marriage</label>
+      <input type="text" name="p7_marriage_place">
+    </div>
+
+    <div class="field-group">
+      <label>9.A. Did you remarry after the death of your spouse?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p7_remarried" value="Yes"> Yes</label><br>
+        <label><input type="radio" name="p7_remarried" value="No"> No</label>
+      </div>
+      <label>9.B. If yes, date of remarriage (mm/dd/yyyy)</label>
+      <input type="date" name="p7_remarriage_date">
+    </div>
+
+    <div class="field-group">
+      <label>10. Were you legally separated at the time of the U.S. citizen's death?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p7_separated" value="Yes"> Yes</label><br>
+        <label><input type="radio" name="p7_separated" value="No"> No</label>
+      </div>
+    </div>
+
+    <!-- Part 8 -->
+    <h2>Part 8. Complete Only If Filing for a Special Immigrant Juvenile</h2>
+
+    <h3>Information About the Juvenile</h3>
+
+    <div class="field-group">
+      <label>1. List any other names used</label>
+      <div class="multiple-names">
+        <input type="text" name="p8_other_name1_family" placeholder="Family Name (Last Name)">
+        <input type="text" name="p8_other_name1_given" placeholder="Given Name (First Name)">
+        <input type="text" name="p8_other_name1_middle" placeholder="Middle Name">
+      </div>
+      <!-- Add more name fields as needed -->
+    </div>
+
+    <div class="field-group">
+      <label>2.A. Have you been declared dependent on a juvenile court in the United States OR has a juvenile court legally committed you to, or placed you under the custody of, an agency, department of a state, or an individual or entity?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p8_court_dependency" value="Yes"> Yes</label><br>
+        <label><input type="radio" name="p8_court_dependency" value="No"> No</label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>2.B. Name of agency, department, court-appointed organization or individual</label>
+      <input type="text" name="p8_placement_entity">
+    </div>
+
+    <div class="field-group">
+      <label>2.C. Are you currently under the jurisdiction of the juvenile court that made your placement or custody determination?</label>
+      <div class="radio-group">
+        <label><input type="radio" name="p8_current_jurisdiction" value="Yes"> Yes</label><br>
+        <label><input type="radio" name="p8_current_jurisdiction" value="No"> No</label>
+      </div>
+    </div>
+
+    <!-- Part 9. Complete Only If Filing a Special Immigrant Religious Worker Petition -->
+    <div class="section">
+      <h2>Part 9. Complete Only If Filing a Special Immigrant Religious Worker Petition</h2>
+
+      <h3>Prospective Employer Attestation</h3>
+      <div class="field-group">
+        <label>1. A. Number of members of the prospective employer's organization</label>
+        <input type="number">
+
+        <label>B. Number of employees working at the same location where the beneficiary will be employed</label>
+        <input type="number">
+
+        <label>C. Number of aliens holding special immigrant or nonimmigrant religious worker status who are currently employed or were employed within the past five years</label>
+        <input type="number">
+
+        <label>D. Number of Special Immigrant Religious Worker (Form I-360) and Nonimmigrant Religious Worker (Form I-129) petitions submitted by the prospective employer within the past five years</label>
+        <input type="number">
+
+        <label>E. Number of Special Immigrant Religious Worker (Form I-360) petitions submitted by the beneficiary during the last five years</label>
+        <input type="number">
+      </div>
+
+      <div class="field-group">
+        <label>2. Has the beneficiary or have any of the beneficiary's dependent family members previously been admitted to the United States for a period of stay in the Religious Worker (R) classification during the last five years?</label>
+        <div class="radio-group">
+          <label><input type="radio" name="priorRClassification" value="Yes"> Yes</label><br>
+          <label><input type="radio" name="priorRClassification" value="No"> No</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>3. Beneficiary</label>
+        <div class="multiple-names">
+          <input type="text" placeholder="Family Name (Last Name)">
+          <input type="text" placeholder="Given Name (First Name)">
+          <input type="text" placeholder="Middle Name">
+        </div>
+        <label>Period of Stay - From (mm/dd/yyyy)</label>
+        <input type="date">
+        <label>To (mm/dd/yyyy)</label>
+        <input type="date">
+      </div>
+
+      <p class="note">For dependent family members, use the space provided in Part 15. Additional Information.</p>
+
+      <div class="field-group">
+        <label>4. Provide a summary of the type of responsibilities of those employees, other than the beneficiary, who work at the same location where the beneficiary will be employed.</label>
+        <textarea rows="4"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>5. Describe the relationship, if any, between the religious organization in the United States and the organization abroad of which the beneficiary is a member.</label>
+        <textarea rows="4"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label>6. Provide the following information about the prospective employment.</label>
+        <label>A. Title of position offered</label>
+        <input type="text">
+
+        <label>B. The beneficiary will be working (select one of the following)</label>
+        <div class="radio-group">
+          <label><input type="radio" name="workType" value="Minister"> As a minister</label><br>
+          <label><input type="radio" name="workType" value="Religious Vocation"> In a religious vocation</label><br>
+          <label><input type="radio" name="workType" value="Religious Occupation"> In a religious occupation</label>
+        </div>
+
+        <label>C. Detailed description of the beneficiary's proposed daily duties</label>
+        <textarea rows="4"></textarea>
+
+        <label>D. Description of the beneficiary's qualifications for the position offered</label>
+        <textarea rows="4"></textarea>
+
+        <label>E. Description of the proposed salaried and/or non-salaried compensation</label>
+        <textarea rows="4"></textarea>
+
+        <label>F. Provide the specific addresses or locations where the beneficiary will be working</label>
+        <label>Company Name</label><input type="text"><br>
+        <label>Street Number and Name</label><input type="text"><br>
+        <label>Apt. Ste. Flr. Number</label><input type="text"><br>
+        <label>City or Town</label><input type="text"><br>
+        
+<label class="inline-label">State</label>
+        <select>
+          <option value="">Select...</option>
+          <!-- Add full 50 states + DC here -->
+   	  <option value="AL">Alabama</option>
+          <option value="AK">Alaska</option>
+	  <option value="AZ">Arizona</option>
+          <option value="AR">Arkansas</option>
+          <option value="CA">California</option>
+          <option value="CO">Colorado</option>
+          <option value="CT">Connecticut</option>
+          <option value="DE">Delaware</option>
+          <option value="DC">District of Columbia</option>
+          <option value="FL">Florida</option>
+          <option value="GA">Georgia</option>
+          <option value="HI">Hawaii</option>
+          <option value="ID">Idaho</option>
+          <option value="IL">Illinois</option>
+          <option value="IN">Indiana</option>
+          <option value="IA">Iowa</option>
+          <option value="KS">Kansas</option>
+          <option value="KY">Kentucky</option>
+          <option value="LA">Louisiana</option>
+          <option value="ME">Maine</option>
+          <option value="MD">Maryland</option>
+          <option value="MA">Massachusetts</option>
+          <option value="MI">Michigan</option>
+          <option value="MN">Minnesota</option>
+          <option value="MS">Mississippi</option>
+          <option value="MO">Missouri</option>
+          <option value="MT">Montana</option>
+          <option value="NE">Nebraska</option>
+          <option value="NV">Nevada</option>
+          <option value="NH">New Hampshire</option>
+          <option value="NJ">New Jersey</option>
+          <option value="NM">New Mexico</option>
+          <option value="NY">New York</option>
+          <option value="NC">North Carolina</option>
+          <option value="ND">North Dakota</option>
+          <option value="OH">Ohio</option>
+          <option value="OK">Oklahoma</option>
+          <option value="OR">Oregon</option>
+          <option value="PA">Pennsylvania</option>
+          <option value="RI">Rhode Island</option>
+          <option value="SC">South Carolina</option>
+          <option value="SD">South Dakota</option>
+          <option value="TN">Tennessee</option>
+          <option value="TX">Texas</option>
+          <option value="UT">Utah</option>
+          <option value="VT">Vermont</option>
+          <option value="VA">Virginia</option>
+          <option value="WA">Washington</option>
+          <option value="WV">West Virginia</option>
+          <option value="WI">Wisconsin</option>
+          <option value="WY">Wyoming</option>
+</select><br>
+
+        <label>ZIP Code</label><input type="text"><br>
+        <label>Province</label><input type="text"><br>
+        <label>Postal Code</label><input type="text"><br>
+        <label>Country</label><input type="text" value="United States of America">
+      </div>
+
+      <div class="field-group">
+        <label>7. The prospective employer is a bona fide non-profit religious organization or a bona fide organization that is affiliated with the religious denomination and is tax exempt as described in section 501(c)(3) of the Internal Revenue Code of 1986, subsequent amendment, or equivalent sections of prior enactments of the Internal Revenue Code.</label>
+        <div class="radio-group">
+          <label><input type="radio" name="employerBonaFide" value="Yes"> Yes</label><br>
+          <label><input type="radio" name="employerBonaFide" value="No"> No</label>
+        </div>
+      </div>
+
+      <!-- Continue with items 8–13 as yes/no radios -->
+
+      <div class="field-group">
+        <label>14. Signature of an Authorized Official of the Prospective Employer (sign in ink)</label>
+        <div class="signature-box"></div>
+        <label>Printed Name and Title of Signatory for Prospective Employer</label>
+        <div class="multiple-names">
+          <input type="text" placeholder="Family Name (Last Name)">
+          <input type="text" placeholder="Given Name (First Name)">
+          <input type="text" placeholder="Middle Name">
+        </div>
+        <label>16. Title of the Signatory</label>
+        <input type="text">
+        <label>17. Employer/Organization Name</label>
+        <input type="text">
+        <!-- Mailing address fields -->
+        <label>18. Daytime Telephone Number</label>
+        <input type="tel">
+        <label>19. Fax Number (if any)</label>
+        <input type="tel">
+        <label>20. Email Address (if any)</label>
+        <input type="email">
+      </div>
+
+      <h3>Religious Denomination Certification</h3>
+      <div class="field-group">
+        <label>21. Signature of the Authorized Representative of the Religious Denomination (sign in ink)</label>
+        <div class="signature-box"></div>
+        <label>Printed Name and Title of the Signatory of the Religious Denomination</label>
+        <div class="multiple-names">
+          <input type="text" placeholder="Family Name (Last Name)">
+          <input type="text" placeholder="Given Name (First Name)">
+          <input type="text" placeholder="Middle Name">
+        </div>
+        <label>23. Title of the Signatory</label>
+        <input type="text">
+        <label>24. Name of Attesting Religious Organization Within the Religious Denomination</label>
+        <input type="text">
+        <!-- Address fields -->
+        <label>26. Daytime Telephone Number</label>
+        <input type="tel">
+        <label>27. Fax Number (if any)</label>
+        <input type="tel">
+        <label>28. Email Address (if any)</label>
+        <input type="email">
+        <label>29. IRS Tax Number of the Attesting Religious Organization</label>
+        <input type="text">
+      </div>
+    </div>
+
+    <!-- Part 10 – VAWA Self-Petitioning -->
+    <div class="section">
+      <h2>Part 10. Complete Only If Filing as a VAWA Self-Petitioning Spouse or Child of a U.S. Citizen or Lawful Permanent Resident or a VAWA Self-Petitioning Parent of a U.S. Citizen Son or Daughter</h2>
+      <p class="note">NOTE: For the safety and protection of all VAWA self-petitioners, information regarding a filing will only be provided to the self-petitioner or his or her designated attorney or representative with a valid Form G-28.</p>
+
+      <div class="field-group">
+        <label>1. Full Name of U.S. citizen or Lawful Permanent Resident Abuser</label>
+        <div class="multiple-names">
+          <input type="text" name="p10_abuser_family_name" placeholder="Family Name (Last Name)">
+          <input type="text" name="p10_abuser_given_name" placeholder="Given Name (First Name)">
+          <input type="text" name="p10_abuser_middle_name" placeholder="Middle Name">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>2. Date of Birth (mm/dd/yyyy)</label>
+        <input type="date" name="p10_abuser_dob">
+      </div>
+
+      <div class="field-group">
+        <label>3. Country of Birth</label>
+        <input type="text" name="p10_abuser_country_birth">
+      </div>
+
+      <div class="field-group">
+        <label>4. Date of Death (mm/dd/yyyy) – if applicable</label>
+        <input type="date" name="p10_abuser_death_date">
+      </div>
+
+      <div class="field-group">
+        <label>5. Your abuser is now, or was, a (Select one)</label>
+        <div class="radio-group">
+          <label><input type="radio" name="p10_abuser_status" value="A"> A. U.S. citizen born in the United States</label><br>
+          <label><input type="radio" name="p10_abuser_status" value="B"> B. U.S. citizen born abroad to U.S. citizen parents</label><br>
+          <label><input type="radio" name="p10_abuser_status" value="C"> C. U.S. citizen through naturalization</label><br>
+          <input type="text" name="p10_abuser_a_number_c" placeholder="Provide A-Number (if any)"><br>
+          <label><input type="radio" name="p10_abuser_status" value="D"> D. U.S. Lawful Permanent Resident</label><br>
+          <input type="text" name="p10_abuser_a_number_d" placeholder="Provide A-Number (if any)"><br>
+          <label><input type="radio" name="p10_abuser_status" value="E"> E. Other (Explain)</label><br>
+          <input type="text" name="p10_abuser_other_explain">
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>6. How many times have you been married?</label>
+        <input type="number" name="p10_petitioner_marriages">
+      </div>
+
+      <div class="field-group">
+        <label>7. How many times was your abuser married (if known)?</label>
+        <input type="number" name="p10_abuser_marriages">
+      </div>
+
+      <!-- Additional VAWA items 8–12 would continue with p10_ prefix -->
+    </div>
+
+    <!-- Part 11 – Petitioner's Statement (Individual) -->
+    <div class="section">
+      <h2>Part 11. Petitioner's Statement, Contact Information, Declaration, and Signature (Individual)</h2>
+      <p class="note">IMPORTANT: Complete this section ONLY if you are an individual filing this petition for yourself.</p>
+
+      <div class="field-group">
+        <label>1. Petitioner's Statement Regarding the Interpreter</label>
+        <div class="radio-group">
+          <label><input type="radio" name="p11_interpreter_statement" value="A"> A. I can read and understand English, and I have read and understood every question and instruction...</label><br>
+          <label><input type="radio" name="p11_interpreter_statement" value="B"> B. The interpreter named in Part 13 read to me every question...</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>2. Petitioner's Statement Regarding the Preparer</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="p11_preparer_statement" value="Yes"> At my request, the preparer named in Part 14 prepared this petition for me...</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Petitioner's Contact Information</label>
+        <label>3. Daytime Telephone Number</label>
+        <input type="tel" name="p11_daytime_phone">
+        <label>4. Mobile Telephone Number (if any)</label>
+        <input type="tel" name="p11_mobile_phone">
+        <label>5. Email Address (if any)</label>
+        <input type="email" name="p11_email">
+      </div>
+
+      <div class="field-group">
+        <label>Petitioner's Declaration and Certification</label>
+        <p class="note">I certify, under penalty of perjury under the laws of the United States of America, that the foregoing is true and correct...</p>
+        <label>6. Petitioner's Signature</label>
+        <div class="signature-box"></div>
+        <label>Date of Signature (mm/dd/yyyy)</label>
+        <input type="date" name="p11_signature_date">
+      </div>
+    </div>
+
+    <!-- Part 12 – Authorized Signatory / Organization -->
+    <div class="section">
+      <h2>Part 12. Statement, Contact Information, Declaration, and Signature of the Petitioner or Authorized Signatory</h2>
+      <p class="note">IMPORTANT: Complete this section ONLY if you are filing Form I-360 to petition for another person or as an authorized signatory of an organization.</p>
+
+      <div class="field-group">
+        <label>Petitioner's or Authorized Signatory's Statement</label>
+        <div class="radio-group">
+          <label><input type="radio" name="p12_interpreter_statement" value="A"> 1.A. I can read and understand English...</label><br>
+          <label><input type="radio" name="p12_interpreter_statement" value="B"> 1.B. The interpreter named in Part 13 read to me...</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>2. Statement Regarding the Preparer</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" name="p12_preparer_statement" value="Yes"> At my request, the preparer named in Part 14 prepared this petition...</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>Authorized Signatory's Contact Information</label>
+        <label>3. Family Name (Last Name)</label><input type="text" name="p12_signatory_family_name"><br>
+        <label>Authorized Signatory's Given Name (First Name)</label><input type="text" name="p12_signatory_given_name">
+        <label>4. Title</label><input type="text" name="p12_signatory_title">
+        <label>5. Daytime Telephone Number</label><input type="tel" name="p12_daytime_phone">
+        <label>6. Mobile Telephone Number (if any)</label><input type="tel" name="p12_mobile_phone">
+        <label>7. Email Address (if any)</label><input type="email" name="p12_email">
+      </div>
+
+      <div class="field-group">
+        <label>8. Petitioner's or Authorized Signatory's Signature</label>
+        <div class="signature-box"></div>
+        <label>Date of Signature (mm/dd/yyyy)</label>
+        <input type="date" name="p12_signature_date">
+      </div>
+    </div>
+
+    <!-- Part 13 – Interpreter -->
+    <div class="section">
+      <h2>Part 13. Interpreter's Contact Information, Certification, and Signature</h2>
+
+      <div class="field-group">
+        <label>Interpreter's Full Name</label>
+        <label>1. Family Name (Last Name)</label><input type="text" name="p13_interpreter_family_name"><br>
+        <label>Given Name (First Name)</label><input type="text" name="p13_interpreter_given_name">
+        <label>2. Business or Organization Name (if any)</label><input type="text" name="p13_interpreter_org">
+      </div>
+
+      <div class="field-group">
+        <label>Interpreter's Mailing Address</label>
+        <label class="inline-label">Street Number and Name</label><input type="text" name="p13_interpreter_street"><br>
+        <label class="inline-label">Apt. Ste. Flr. Number</label><input type="text" name="p13_interpreter_apt"><br>
+        <label class="inline-label">City or Town</label><input type="text" name="p13_interpreter_city"><br>
+        <label class="inline-label">State</label>
+        <select name="p13_interpreter_state">
+          <option value="">Select...</option>
+          <option value="AL">Alabama</option>
+          <!-- ... full states ... -->
+          <option value="WY">Wyoming</option>
+        </select><br>
+        <label class="inline-label">ZIP Code</label><input type="text" name="p13_interpreter_zip"><br>
+        <label class="inline-label">Province</label><input type="text" name="p13_interpreter_province"><br>
+        <label class="inline-label">Postal Code</label><input type="text" name="p13_interpreter_postal"><br>
+        <label class="inline-label">Country</label><input type="text" name="p13_interpreter_country" value="United States of America">
+      </div>
+
+      <div class="field-group">
+        <label>4. Daytime Telephone Number</label><input type="tel" name="p13_interpreter_daytime_phone">
+        <label>5. Mobile Telephone Number (if any)</label><input type="tel" name="p13_interpreter_mobile_phone">
+        <label>6. Email Address (if any)</label><input type="email" name="p13_interpreter_email">
+      </div>
+
+      <div class="field-group">
+        <label>7. Interpreter's Signature</label>
+        <div class="signature-box"></div>
+        <label>Date of Signature (mm/dd/yyyy)</label>
+        <input type="date" name="p13_interpreter_signature_date">
+      </div>
+    </div>
+
+    <!-- Part 14 – Preparer -->
+    <div class="section">
+      <h2>Part 14. Contact Information, Declaration, and Signature of the Person Preparing this Petition, if Other Than the Petitioner</h2>
+
+      <div class="field-group">
+        <label>Preparer's Full Name</label>
+        <label>1. Family Name (Last Name)</label><input type="text" name="p14_preparer_family_name"><br>
+        <label>Given Name (First Name)</label><input type="text" name="p14_preparer_given_name">
+        <label>2. Business or Organization Name (if any)</label><input type="text" name="p14_preparer_org">
+      </div>
+
+      <div class="field-group">
+        <label>Preparer's Mailing Address</label>
+        <label class="inline-label">Street Number and Name</label><input type="text" name="p14_preparer_street"><br>
+        <label class="inline-label">Apt. Ste. Flr. Number</label><input type="text" name="p14_preparer_apt"><br>
+        <label class="inline-label">City or Town</label><input type="text" name="p14_preparer_city"><br>
+        <label class="inline-label">State</label>
+        <select name="p14_preparer_state">
+          <option value="">Select...</option>
+          <!-- full states -->
+          <option value="WY">Wyoming</option>
+        </select><br>
+        <label class="inline-label">ZIP Code</label><input type="text" name="p14_preparer_zip"><br>
+        <label class="inline-label">Province</label><input type="text" name="p14_preparer_province"><br>
+        <label class="inline-label">Postal Code</label><input type="text" name="p14_preparer_postal"><br>
+        <label class="inline-label">Country</label><input type="text" name="p14_preparer_country" value="United States of America">
+      </div>
+
+      <div class="field-group">
+        <label>4. Daytime Telephone Number</label><input type="tel" name="p14_preparer_daytime_phone">
+        <label>5. Mobile Telephone Number (if any)</label><input type="tel" name="p14_preparer_mobile_phone">
+        <label>6. Email Address (if any)</label><input type="email" name="p14_preparer_email">
+      </div>
+
+      <div class="field-group">
+        <label>7. Preparer's Statement</label>
+        <div class="radio-group">
+          <label><input type="radio" name="p14_preparer_statement" value="A"> A. I am not an attorney or accredited representative but have prepared this petition...</label><br>
+          <label><input type="radio" name="p14_preparer_statement" value="B"> B. I am an attorney or accredited representative and my representation...</label>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>8. Preparer's Signature</label>
+        <div class="signature-box"></div>
+        <label>Date of Signature (mm/dd/yyyy)</label>
+        <input type="date" name="p14_preparer_signature_date">
+      </div>
+    </div>
+
+    <!-- Part 15 – Additional Information -->
+    <div class="section">
+      <h2>Part 15. Additional Information</h2>
+      <p class="note">If you need extra space to provide any additional information within this petition, use the space below. If you need more space, attach separate sheets.</p>
+
+      <div class="field-group">
+        <label>1. Family Name (Last Name)</label><input type="text" name="p15_family_name">
+        <label>Given Name (First Name)</label><input type="text" name="p15_given_name">
+        <label>Middle Name</label><input type="text" name="p15_middle_name">
+      </div>
+
+      <div class="field-group">
+        <label>2. A-Number (if any)</label>
+        <input type="text" name="p15_a_number" value="A-">
+      </div>
+
+      <!-- Additional block example – can be duplicated -->
+      <div class="field-group">
+        <label>3. Additional Information Block</label>
+        <label>A. Page Number</label><input type="number" name="p15_page"><br>
+        <label>B. Part Number</label><input type="number" name="p15_part"><br>
+        <label>C. Item Number</label><input type="number" name="p15_item"><br>
+        <label>D. Additional Information</label>
+        <textarea name="p15_additional_text" rows="6"></textarea>
+      </div>
+
+      <p class="note">Repeat blocks as needed for more additional information.</p>
+    </div>
+
+    <button type="submit">Submit Petition Data</button>
+  </form>
+
+  <div id="statusMessage"></div>
+</div>
+
+<script>
+// Initialize EmailJS
+(function() {
+  emailjs.init("pwq9-dXv18wer2hLJ");
+})();
+
+const SERVICE_ID = "service_hltb7ca";
+const TEMPLATE_ID = "template_bfcfg7o";
+
+document.getElementById('i360Form').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const status = document.getElementById('statusMessage');
+  status.textContent = "Sending your petition data...";
+  status.style.background = "#fff3cd";
+  status.style.color = "#856404";
+  status.style.display = "block";
+
+  const formData = new FormData(this);
+  let message = "I-360 Petition Submission\n\n";
+
+  // Group fields by part for better readability
+  let currentPart = "";
+  formData.forEach((value, key) => {
+    if (value && value.trim()) {
+      const partMatch = key.match(/^p(\d+)_/);
+      const part = partMatch ? partMatch[1] : "Other";
+      if (part !== currentPart) {
+        message += `\n───────────────────\nPART ${part}\n───────────────────\n`;
+        currentPart = part;
+      }
+      message += `${key.replace(/_/g, ' ').toUpperCase()}: ${value.trim()}\n`;
+    }
+  });
+
+  const templateParams = {
+    to_email: "mo7ammad.alsoufi@gmail.com",
+    from_name: (formData.get("p1_given_name") || "") + " " + (formData.get("p1_family_name") || "Anonymous"),
+    submission_date: new Date().toLocaleString(),
+    message: message.trim()
+  };
+
+  emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams)
+    .then(() => {
+      status.textContent = "✓ Success! Your form has been sent successfully.";
+      status.style.background = "#d4edda";
+      status.style.color = "#155724";
+      this.reset();
+    })
+    .catch((err) => {
+      status.textContent = "Failed to send form.\n\n(Error: " + (err.text || err.message) + ")";
+      status.style.background = "#f8d7da";
+      status.style.color = "#721c24";
+      console.error("EmailJS error:", err);
+    });
+});
+</script>
+
+</body>
+</html>
